@@ -1,0 +1,26 @@
+<div class="rt-container">
+  <div class="rt-header">
+    <h1 class="mb-0"><%= @theme.name %></h1>
+    <%= button_to "テーマを変える", shuffle_topics_path,
+                  method: :post, class: "btn btn-outline-secondary" %>
+  </div>
+
+  <!-- 投稿フォーム -->
+  <%= form_with model: @post, url: topic_posts_path(@theme), local: true do |f| %>
+    <div class="mb-3">
+      <%= f.label :content, "投稿内容" %>
+      <abbr title="required">*</abbr>
+      <%= f.text_area :content, rows: 3, class: "form-control", required: true %>
+    </div>
+    <%= f.submit "投稿する", class: "btn btn-primary" %>
+  <% end %>
+
+  <!-- 投稿一覧 -->
+  <div class="rt-list mt-4">
+    <% @posts.each do |post| %>
+      <div class="card mb-2">
+        <div class="card-body"><%= post.content %></div>
+      </div>
+    <% end %>
+  </div>
+</div>

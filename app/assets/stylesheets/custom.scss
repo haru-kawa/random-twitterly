@@ -1,0 +1,48 @@
+/* ヘッダーナビ */
+.rt-navbar {
+  background-color: var(--bs-info-bg-subtle, #e8f3ff);
+  border-bottom: 1px solid rgba(0,0,0,.05);
+  .navbar-brand {
+    font-weight: 600;
+  }
+}
+
+/* フラッシュメッセージ */
+.rt-flash-wrapper {
+  max-width: 900px;
+  margin: 1rem auto 0;
+}
+.rt-flash-wrapper .alert {
+  margin-bottom: .75rem;
+}
+
+/* 投稿ページのスタイル */
+.container {
+  max-width: 900px;
+  margin: 2rem auto;
+}
+
+/* 投稿一覧ページ専用スタイル */
+.rt-container {
+  max-width: 1200px;
+  margin: 2rem auto;
+}
+
+.rt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.rt-header form {
+  margin: 0;
+  flex: 0 0 auto;
+  display: inline-block;
+}
+
+
+/* 必要なら微調整 */
+.rt-list .card {
+  border-radius: 0.5rem;
+}

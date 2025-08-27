@@ -1,0 +1,36 @@
+<%
+=begin%>
+ 
+<div class="container" style="max-width:900px; margin:2rem auto;">
+  <% if @theme.present? %>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="mb-0"><%= @theme.name %></h1>
+
+      <!-- ここで shuffle に飛ばすボタンを追加 -->
+      <%= button_to "テーマを変える", shuffle_topics_path,
+                    method: :post,
+                    class: "btn btn-outline-secondary" %>
+    </div>
+
+    <%= form_with model: Post.new, url: posts_path, local: true do |f| %>
+      <%= f.hidden_field :theme_id, value: @theme.id %>
+      <div class="mb-3">
+        <%= f.label :content, "投稿内容：" %>
+        <%= f.text_area :content, rows: 3, class: "form-control" %>
+      </div>
+      <%= f.submit "投稿する", class: "btn btn-primary" %>
+    <% end %>
+
+    <div class="mt-4">
+      <% @theme.posts.order(created_at: :desc).each do |post| %>
+        <div class="card mb-2">
+          <div class="card-body">
+            <%= post.content %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div> 
+<%
+=end%>
